@@ -62,7 +62,7 @@ export const projects: Project[] = [
   ],
   "githubUrl": "https://github.com/faybeez",
   "demoUrl": "",
-  "caseStudyUrl": "/projects/ntu-fyp-management-system",
+  "caseStudyUrl": "/projects/fypapp",
   "featured": true
 },
 {
