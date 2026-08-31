@@ -9,7 +9,7 @@ const siteUrl = "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${site.name}'s Portfolio` },
+  title: { default: `Faybeata's Portfolio`, template: `%s` },
   description: site.heroIntro,
   keywords: ["Software Development", "Computer Security", "Data Analytics", "Portfolio", site.name],
   authors: [{ name: site.name }],
