@@ -1,13 +1,13 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: site.name, short_name: site.shortName, description: site.heroIntro,
-    start_url: "/", display: "standalone", background_color: "#F7F3EC", theme_color: "#E88C1F",
+    name: site.name, short_name: site.name, description: site.heroIntro,
+    start_url: "/", display: "standalone", background_color: "#FFFEED", theme_color: "#53100C",
     icons: [
-      { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/images/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/images/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
   };
 }

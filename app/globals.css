@@ -1,51 +1,37 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
+/* Shared design tokens; each section owns its layout in a CSS module. */
 :root {
-  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Source Serif 4", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --duration-fast: 250ms;
-  --duration-slow: 400ms;
+  --color-ink: #1c0802;
+  --color-burgundy: #53100c;
+  --color-orange: #e58c38;
+  --color-yellow: #ffc852;
+  --color-cream: #fffeed;
+  --page-margin: 54px;
+  --grid-gutter: 20px;
 }
-
+* { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-ink); color: var(--color-ink); font-family: var(--font-body), Arial, sans-serif; font-weight: 500; }
+h1, h2, h3 { font-family: var(--font-heading), sans-serif; font-weight: 600; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+::selection { background: var(--color-yellow); color: var(--color-ink); }
+a:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 6px; }
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 10; padding: 12px 20px; background: var(--color-yellow); transform: translateY(-200%); }
+.skip-link:focus { transform: translateY(0); }
+.not-found { min-height: 100svh; display: grid; place-content: center; gap: 20px; padding: 24px; text-align: center; color: var(--color-cream); }
+.not-found a { color: var(--color-yellow); text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
+/* One shared twelve-column grid for every home-page section. */
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  margin-inline: var(--page-margin);
 }
-
-body { background-color: #F7F3EC; color: #141310; }
-::selection { background-color: #FFC15C; color: #141310; }
-
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 2px solid #E88C1F;
-  outline-offset: 3px;
+@media (max-width: 900px) {
+  :root { --page-margin: 32px; --grid-gutter: 16px; }
 }
-
-.grid-line { border-color: rgba(20, 19, 16, 0.1); }
-
-.link-underline { position: relative; display: inline-block; }
-.link-underline::after {
-  content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 1px;
-  background-color: currentColor; transform: scaleX(0); transform-origin: right;
-  transition: transform var(--duration-fast) ease;
+@media (max-width: 600px) {
+  :root { --page-margin: 24px; --grid-gutter: 12px; }
 }
-.link-underline:hover::after, .link-underline:focus-visible::after {
-  transform: scaleX(1); transform-origin: left;
-}
-
-.label-mono { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
-
-.img-reveal { overflow: hidden; }
-.img-reveal img { transition: transform var(--duration-slow) cubic-bezier(0.22, 1, 0.36, 1); }
-.img-reveal:hover img { transform: scale(1.035); }
-
-.no-overflow { overflow-x: hidden; }
