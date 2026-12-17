@@ -1,0 +1,163 @@
+.hero {
+  position: relative;
+  background: var(--cream);
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(100% - var(--divider-height) * 0.63),
+    50% 100%,
+    0 calc(100% - var(--divider-height) * 0.63)
+  );
+}
+
+/* The two bands taper towards the centre and mask the portrait's lower edge. */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--divider-height);
+  pointer-events: none;
+}
+
+.hero::before {
+  background: color-mix(in srgb, var(--orange) 70%, var(--espresso));
+  clip-path: polygon(0 0, 50% 95.5%, 100% 0, 100% 100%, 0 100%);
+  z-index: 1;
+}
+
+.hero::after {
+  background: color-mix(in srgb, var(--burgundy) 87%, var(--orange));
+  clip-path: polygon(0 16%, 50% 98%, 100% 16%, 100% 100%, 0 100%);
+  z-index: 1;
+}
+
+.inner {
+  --bottom-gap: min(4.86vw, 4.375rem);
+  width: var(--content-width);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-block: min(7.78vw, 7rem) var(--bottom-gap);
+}
+
+.intro {
+  padding-top: min(3.05vw, 2.75rem);
+  /* Keep the location clear of the divider even when the copy wraps. */
+  padding-bottom: calc(var(--divider-height) - var(--bottom-gap) + 1.5rem);
+  font-size: clamp(1.25rem, 2.22vw, 2rem);
+}
+
+.intro h1 {
+  font-size: min(6.67vw, 6rem);
+}
+
+.description {
+  max-width: 25em;
+  margin-top: min(2.5vw, 2.25rem);
+  font-size: clamp(1.0625rem, 1.67vw, 1.5rem);
+}
+
+.description span {
+  /* Darken the accent enough for small text on cream. */
+  color: color-mix(in srgb, var(--orange) 48%, var(--burgundy));
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: 1.25em 0 0 0.3em;
+  font-size: clamp(0.875rem, 1.11vw, 1rem);
+}
+
+.location::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border: 0.35em solid var(--orange);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+}
+
+.portrait {
+  place-self: end;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.placeholder {
+  position: relative;
+  height: 100%;
+  color: color-mix(in srgb, var(--burgundy) 20%, var(--cream));
+}
+
+.placeholder::before,
+.placeholder::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+
+.placeholder::before {
+  width: 35%;
+  aspect-ratio: 1;
+  top: 1%;
+  right: 17.5%;
+  border-radius: 50%;
+}
+
+.placeholder::after {
+  width: 70%;
+  height: 60%;
+  right: 0;
+  bottom: 0;
+  border-radius: 50% 50% 0 0 / 58% 58% 0 0;
+}
+
+@media (max-width: 42rem) {
+  .inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 2rem;
+    padding-block: 2.75rem calc(var(--divider-height) + 1rem);
+  }
+
+  .intro {
+    padding: 0;
+    text-align: center;
+  }
+
+  .intro h1 {
+    font-size: min(14vw, 5rem);
+  }
+
+  .description {
+    max-width: 20em;
+    margin: 1.25rem auto 0;
+  }
+
+  .location {
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .portrait {
+    justify-self: center;
+    width: min(80vw, 21rem);
+  }
+
+  .placeholder {
+    transform: translateX(-15%);
+  }
+
+  .placeholder::after {
+    border-bottom-left-radius: 14%;
+    border-bottom-right-radius: 14%;
+  }
+}

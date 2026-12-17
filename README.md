@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Faybeata’s portfolio
 
-## Getting Started
+The Next.js App Router serves Home at `/`. The page in `app/page.tsx` composes Header, Hero and AboutMe. Each component has a matching CSS Module in `components/`. The root layout loads Unbounded 600 and Albert Sans 500 with `next/font`. Shared colours and typography live in `app/globals.css`.
 
-First, run the development server:
+## Local development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Run `npm ci` and `npm run dev`, then open [localhost:3000](http://localhost:3000). Next.js needs access to Google Fonts when it first compiles the fonts. Browsers load the resulting files from the site.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run `npm run lint`, `npm run build` and `npx tsc --noEmit` to check the project. The build generates the route types used by the root layout.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Hero portrait
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Add a transparent, square WebP at `public/images/faybeata-speaking.webp` (ideally 1200 × 1200 px). Use a cutout with the speaker on the right and the raised hand reaching left. Leave the bottom left transparent so the subject clears the About Me heading. The desktop divider masks the lower edge.
 
-## Learn More
+Set `hasPortrait` to `true` in `components/Hero.tsx` and check the alt text against the photograph. Until then, a CSS placeholder reserves the same space without requesting the file.
 
-To learn more about Next.js, take a look at the following resources:
+The location pin and angled divider use CSS. Projects and Experiences are text labels until those sections exist.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Header contacts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Edit [links.json](public/info/contact/links.json) to set the order, labels and destinations. Use full `https://` URLs for profiles and `mailto:` for email. A blank `href` displays the icon without a link.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To add a contact method, place its SVG in `icons/`, import it in [Header.tsx](components/Header.tsx) and register it in `contactIcons`. Use the same key in the JSON `icon` field. SVGR renders the SVG inline. Use `currentColor` for the fill or stroke to inherit the burgundy and orange states.

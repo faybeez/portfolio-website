@@ -1,0 +1,88 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--cream);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .header {
+    background: color-mix(in srgb, var(--cream) 74%, transparent);
+    backdrop-filter: blur(18px) saturate(135%);
+  }
+}
+
+.inner {
+  width: var(--content-width);
+  margin-inline: auto;
+  min-height: clamp(4.75rem, 6.8vw, var(--header-max-height));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.brand {
+  justify-self: start;
+  font: 600 clamp(1.125rem, 1.67vw, 1.5rem) var(--font-heading), sans-serif;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.08vw, 1.875rem);
+  font-size: clamp(1rem, 1.39vw, 1.25rem);
+}
+
+.nav a,
+.brand {
+  padding-block: 0.75rem;
+}
+
+.nav span {
+  color: color-mix(in srgb, var(--espresso) 72%, var(--cream));
+}
+
+.contacts {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.600rem;
+  color: var(--burgundy);
+}
+
+.contacts a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  aspect-ratio: 1;
+}
+
+.contacts svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.contacts a:is(:hover, :focus-visible) svg {
+  color: var(--orange);
+  transform: scale(1.2);
+}
+
+@media (max-width: 42rem) {
+  .inner {
+    grid-template-columns: auto 1fr;
+    padding-top: 0.5rem;
+  }
+
+  .nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: center;
+    gap: 5vw;
+    font-size: 0.9375rem;
+  }
+
+  .contacts {
+    gap: 0.125rem;
+  }
+}
