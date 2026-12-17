@@ -1,19 +1,162 @@
 .about {
+  --overlap: calc(0.56 * var(--divider-height));
   position: relative;
-  margin-top: calc(-0.56 * var(--divider-height));
-  min-height: 65svh;
+  margin-top: calc(-1 * var(--overlap));
+  padding-bottom: clamp(6rem, 11.1vw, 10rem);
+  color: var(--cream);
+  text-align: center;
+}
+
+.heading {
+  min-height: var(--overlap);
+  color: var(--burgundy);
   align-items: center;
   display: flex;
   flex-direction: column;
-  text-align: center;
 }
 
 .about h2 {
   font-size: clamp(1.75rem, 3.33vw, 3rem);
 }
 
+.leftLoop,
+.rightLoop {
+  position: absolute;
+  fill: none;
+  stroke-width: 17;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.leftLoop {
+  top: calc(var(--overlap) - min(3.4vw, 3.0625rem));
+  left: 0;
+  width: min(13.6vw, 12.25rem);
+}
+
+.rightLoop {
+  bottom: min(1.7vw, 1.5rem);
+  right: 0;
+  width: min(27.36vw, 24.625rem);
+}
+
+.statement {
+  width: min(88%, 24em);
+  margin: clamp(2rem, 4.5vw, 4rem) auto 0;
+  font: 600 clamp(1.25rem, 3.06vw, 2.75rem) / 1.4 var(--font-heading), sans-serif;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.security {
+  color: color-mix(in srgb, var(--gold) 55%, var(--orange));
+}
+
+.pink {
+  color: var(--pink);
+}
+
+.philosophy {
+  margin: clamp(1.5rem, 2vw, 1.8125rem) auto 0;
+  max-width: 90%;
+  font: 600 clamp(1rem, 2.08vw, 1.875rem) / 1.4 var(--font-heading), sans-serif;
+}
+
+.philosophy > span {
+  display: inline-block;
+}
+
+.education {
+  display: flex;
+  justify-content: center;
+  gap: 1.25em;
+  margin: clamp(1.75rem, 2.8vw, 2.5rem) auto 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1rem, 1.67vw, 1.5rem);
+}
+
+.education li {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.education svg {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  color: var(--gold);
+}
+
+@media (max-width: 49rem) {
+  .education {
+    flex-direction: column;
+    width: fit-content;
+    max-width: 90%;
+    gap: 0.75em;
+    text-align: left;
+  }
+
+  .rightLoop {
+    width: min(32vw, 9rem);
+    bottom: 0;
+  }
+}
+
 @media (max-width: 42rem) {
   .about {
-    margin-top: calc(-1 * var(--divider-height));
+    --overlap: var(--divider-height);
   }
+
+  .statement {
+    font-size: clamp(1.125rem, 5.2vw, 1.375rem);
+    text-wrap: balance;
+  }
+
+  .statement .gold:first-child {
+    display: inline-block;
+  }
+
+  .leftLoop {
+    width: 11vw;
+    top: calc(var(--overlap) - 2rem);
+  }
+
+  .philosophy > span {
+    display: block;
+  }
+
+  .education {
+    font-size: clamp(0.875rem, 4vw, 1rem);
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .heading,
+  .statement,
+  .philosophy,
+  .education {
+    transition: opacity 450ms ease-in, transform 450ms ease-in;
+
+    &:not(.visible) {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  .statement {
+    transition-delay: 80ms;
+  }
+
+  .philosophy {
+    transition-delay: 160ms;
+  }
+
+  .education {
+    transition-delay: 240ms;
+  }
+
 }
